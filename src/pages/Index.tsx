@@ -36,17 +36,17 @@ const Index = () => {
 
       {/* Hero Section */}
       <Card className="w-full min-h-screen rounded-none border-0 bg-card/50 overflow-hidden relative">
-        {/* Left spotlight — aimed at the name from top-left */}
+        {/* Left spotlight — from top-left aimed at name */}
         <Spotlight
           id="spotlight-left"
-          className="-top-20 !w-[70%] md:!w-[55%] opacity-0"
-          style={{ left: '-5%' }}
+          className="-top-20 !w-[75%] md:!w-[60%] opacity-0"
+          style={{ left: '-10%' }}
         />
-        {/* Right spotlight — mirrors from top-right, both converge on name */}
+        {/* Right spotlight — from top-right aimed at name */}
         <Spotlight
           id="spotlight-right"
-          className="-top-20 !w-[70%] md:!w-[55%] !animate-spotlight-right opacity-0"
-          style={{ left: '20%', right: 'auto' }}
+          className="-top-20 !w-[75%] md:!w-[60%] !animate-spotlight-right opacity-0"
+          style={{ left: '5%', right: 'auto' }}
         />
 
         <div className="flex flex-col md:flex-row min-h-screen md:h-screen w-full">
@@ -60,19 +60,22 @@ const Index = () => {
               <p className="text-xs md:text-sm font-mono tracking-widest uppercase text-muted-foreground mb-3 md:mb-4">
                 Full Stack Developer
               </p>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground whitespace-nowrap">
+              {/* Name — responsive sizing, no clip on any device */}
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground whitespace-nowrap">
                 Aditya <span className="text-primary">Singh</span>
               </h1>
 
-              {/* Sparkles effect below name */}
+              {/* Sparkles effect — spans full width of name */}
               <div className="relative w-full h-14 md:h-28 mt-3 md:mt-4" style={{
-                maskImage: 'radial-gradient(ellipse 80% 100% at 50% 0%, black 25%, transparent 80%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 80% 100% at 50% 0%, black 25%, transparent 80%)',
+                maskImage: 'radial-gradient(ellipse 90% 100% at 50% 0%, black 30%, transparent 80%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 90% 100% at 50% 0%, black 30%, transparent 80%)',
               }}>
-                <div className="absolute inset-x-[15%] top-0 bg-gradient-to-r from-transparent via-indigo-500 to-transparent h-[2px] blur-sm" />
-                <div className="absolute inset-x-[15%] top-0 bg-gradient-to-r from-transparent via-indigo-500 to-transparent h-px" />
-                <div className="absolute inset-x-[30%] top-0 bg-gradient-to-r from-transparent via-sky-500 to-transparent h-[5px] blur-sm" />
-                <div className="absolute inset-x-[30%] top-0 bg-gradient-to-r from-transparent via-sky-500 to-transparent h-px" />
+                {/* Full-width indigo line */}
+                <div className="absolute inset-x-0 top-0 bg-gradient-to-r from-transparent via-indigo-500 to-transparent h-[2px] blur-sm" />
+                <div className="absolute inset-x-0 top-0 bg-gradient-to-r from-transparent via-indigo-500 to-transparent h-px" />
+                {/* Slightly inset sky-blue highlight */}
+                <div className="absolute inset-x-[10%] top-0 bg-gradient-to-r from-transparent via-sky-400 to-transparent h-[5px] blur-sm" />
+                <div className="absolute inset-x-[10%] top-0 bg-gradient-to-r from-transparent via-sky-400 to-transparent h-px" />
 
                 <SparklesCore
                   background="transparent"
