@@ -55,9 +55,11 @@ function AppContent() {
         </div>
       )}
       <div
-        className="transition-opacity"
+        className="transition-all"
         style={{
           opacity: loaderDone ? 1 : 0,
+          visibility: loaderDone ? 'visible' : 'hidden',
+          pointerEvents: loaderDone ? 'auto' : 'none',
           transitionDuration: `${FADE_DURATION}ms`,
         }}
       >
