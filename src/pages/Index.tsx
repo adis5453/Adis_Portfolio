@@ -8,7 +8,9 @@ import TextBlockAnimation from "@/components/ui/text-block-animation";
 import { AnimatedLetterText } from "@/components/ui/portfolio-text";
 import { RollingTextList } from "@/components/ui/rolling-list";
 import { MultiStepForm } from "@/components/ui/multistep-form";
-import { FlickeringFooter } from "@/components/ui/flickering-footer";
+import { Footer as ModemAnimatedFooter } from "@/components/ui/modem-animated-footer";
+import { IntegrationShowcase, integrationsData } from "@/components/ui/integration-showcase";
+import { WordHeroPage } from "@/components/ui/scroll-hero-section";
 import { Mail, Download, ExternalLink, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -39,14 +41,12 @@ const Index = () => {
         {/* Left spotlight — from top-left aimed at name */}
         <Spotlight
           id="spotlight-left"
-          className="-top-20 !w-[75%] md:!w-[60%] opacity-0"
-          style={{ left: '-10%' }}
+          className="-top-20 left-0 md:-left-[10%] !w-[100%] md:!w-[60%] opacity-0"
         />
         {/* Right spotlight — from top-right aimed at name */}
         <Spotlight
           id="spotlight-right"
-          className="-top-20 !w-[75%] md:!w-[60%] !animate-spotlight-right opacity-0"
-          style={{ left: '5%', right: 'auto' }}
+          className="-top-20 left-[20%] md:left-[5%] !w-[100%] md:!w-[60%] !animate-spotlight-right opacity-0"
         />
 
         <div className="flex flex-col md:flex-row min-h-screen md:h-screen w-full">
@@ -111,9 +111,11 @@ const Index = () => {
               </p>
 
               <div className="flex flex-wrap gap-3 mt-6 md:mt-8 justify-center md:justify-start">
-                <LiquidButton size="lg" className="gap-2 text-sm md:text-base">
-                  <Download className="w-4 h-4" />
-                  Resume
+                <LiquidButton size="lg" className="gap-2 text-sm md:text-base" asChild>
+                  <a href="/adis_resume.pdf" download="Aditya_Singh_Resume.pdf">
+                    <Download className="w-4 h-4" />
+                    Resume
+                  </a>
                 </LiquidButton>
                 <LiquidButton size="lg" variant="outline" className="gap-2 text-sm md:text-base" asChild>
                   <a href="mailto:Adis5453@gmail.com">
@@ -144,53 +146,13 @@ const Index = () => {
         </div>
       </Card>
 
-      {/* Text Block Animation Section */}
-      <section className="min-h-screen flex flex-col items-center justify-center px-6 md:px-16 py-24 bg-background relative">
-        <div className="max-w-4xl w-full space-y-24">
-          {/* Hero Text */}
-          <div className="text-center">
-            <TextBlockAnimation delay={0.2} blockColor="#2ECC71">
-              <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-foreground">
-                Don't just inform.
-              </h2>
-            </TextBlockAnimation>
-            <TextBlockAnimation delay={0.4} blockColor="#F5A623">
-              <p className="text-4xl md:text-6xl lg:text-7xl font-black text-primary mt-2">
-                <AnimatedLetterText text="Captivate." letterToReplace="a" className="text-4xl md:text-6xl lg:text-7xl" />
-              </p>
-            </TextBlockAnimation>
-          </div>
+      <WordHeroPage />
 
-          {/* Scroll Indicator */}
-          <div className="flex flex-col items-center gap-2 text-muted-foreground">
-            <ArrowDown className="w-5 h-5 animate-bounce" />
-            <span className="text-xs font-mono tracking-widest uppercase">Scroll to Reveal</span>
-          </div>
-
-          {/* The Pitch */}
-          <div className="space-y-12">
-            <TextBlockAnimation blockColor="#2ECC71">
-              <h3 className="text-2xl md:text-4xl font-bold text-foreground">
-                This is what I do.
-              </h3>
-            </TextBlockAnimation>
-
-            <TextBlockAnimation delay={0.1} blockColor="#F5A623">
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                You stopped scrolling because the motion caught your eye.
-                That's the power of GSAP and React properly combined.
-                I build bespoke animations like this for clients who aren't satisfied with "standard."
-              </p>
-            </TextBlockAnimation>
-
-            <TextBlockAnimation delay={0.2} blockColor="#2ECC71">
-              <blockquote className="text-xl md:text-2xl italic text-foreground/80 border-l-4 border-primary pl-6">
-                "If you want your product to feel alive, let's talk."
-              </blockquote>
-            </TextBlockAnimation>
-          </div>
-        </div>
-      </section>
+      <IntegrationShowcase
+        title="My ~Tech~ Arsenal"
+        subtitle="I build robust applications using industry-standard tools and frameworks."
+        integrations={integrationsData}
+      />
 
       {/* Process Section */}
       <section className="min-h-screen flex items-center justify-center px-6 md:px-16 py-24 bg-background">
@@ -213,7 +175,7 @@ const Index = () => {
       </section>
 
       {/* Footer */}
-      <FlickeringFooter />
+      <ModemAnimatedFooter />
     </div>
   );
 };

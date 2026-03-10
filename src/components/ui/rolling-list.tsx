@@ -17,15 +17,15 @@ function RollingTextItem({ item }: RollingTextItemProps) {
     <div className="group relative flex items-center justify-between border-b border-border py-8 md:py-10 cursor-pointer overflow-hidden">
       {/* Rolling text */}
       <div className="relative overflow-hidden">
-        {/* Height must match the actual rendered font size so text isn't clipped */}
-        <div className="flex flex-col h-[2.7rem] md:h-[4.5rem] lg:h-[5.4rem] overflow-hidden">
+        {/* Height must exactly match line-height to hide the next item without clipping */}
+        <div className="flex flex-col text-4xl md:text-6xl lg:text-7xl font-black leading-none h-[1em] overflow-hidden">
           {/* State 1: Normal */}
-          <span className="block text-4xl md:text-6xl lg:text-7xl font-black leading-none text-foreground transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
+          <span className="block text-foreground transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
             {item.title}
           </span>
 
           {/* State 2: Hover (Italic + Color) */}
-          <span className="block text-4xl md:text-6xl lg:text-7xl font-black leading-none italic text-primary transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
+          <span className="block italic text-primary transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
             {item.title}
           </span>
         </div>

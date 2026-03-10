@@ -116,7 +116,6 @@ export function MultiStepForm() {
               placeholder={currentStepData.placeholder}
               value={formData[currentStepData.field] || ""}
               onChange={(e) => handleInputChange(currentStepData.field, e.target.value)}
-              autoFocus
               className="min-h-[120px] text-base transition-all duration-500 border-border/50 focus:border-foreground/20 bg-card/50 backdrop-blur-sm"
             />
           ) : (
@@ -126,7 +125,6 @@ export function MultiStepForm() {
               placeholder={currentStepData.placeholder}
               value={formData[currentStepData.field] || ""}
               onChange={(e) => handleInputChange(currentStepData.field, e.target.value)}
-              autoFocus
               className="h-14 text-base transition-all duration-500 border-border/50 focus:border-foreground/20 bg-card/50 backdrop-blur-sm"
             />
           )}

@@ -1,0 +1,20 @@
+src/app/page.tsx(24,25): error TS2528: A module cannot have multiple default exports.
+src/app/page.tsx(223,16): error TS2528: A module cannot have multiple default exports.
+src/components/ui/argent-loop-infinite-slider.tsx(98,28): error TS2554: Expected 1 arguments, but got 0.
+src/components/ui/input-otp.tsx(28,44): error TS2345: Argument of type 'import("D:/adis-portfolio-main/node_modules/@types/react/index").Context<import("D:/adis-portfolio-main/node_modules/input-otp/dist/index").RenderProps>' is not assignable to parameter of type 'React.Context<import("D:/adis-portfolio-main/node_modules/input-otp/dist/index").RenderProps>'.
+  Property '$$typeof' is missing in type 'import("D:/adis-portfolio-main/node_modules/@types/react/index").Context<import("D:/adis-portfolio-main/node_modules/input-otp/dist/index").RenderProps>' but required in type 'React.Context<import("D:/adis-portfolio-main/node_modules/input-otp/dist/index").RenderProps>'.
+src/components/ui/sidebar.tsx(6,29): error TS2307: Cannot find module '@/hooks/use-mobile' or its corresponding type declarations.
+src/components/ui/sidebar.tsx(160,11): error TS2322: Type 'CSSProperties' is not assignable to type 'Properties<string | number, string & {}>'.
+  Types of property 'borderBlockStyle' are incompatible.
+    Type 'import("D:/adis-portfolio-main/nextjs-version/node_modules/csstype/index").Property.BorderBlockStyle | undefined' is not assignable to type 'import("D:/adis-portfolio-main/node_modules/csstype/index").Property.BorderBlockStyle | undefined'.
+      Type 'string & {}' is not assignable to type 'BorderBlockStyle | undefined'.
+src/components/ui/splite.tsx(4,28): error TS2307: Cannot find module '@/contexts/LoadingContext' or its corresponding type declarations.
+src/components/ui/toaster.tsx(1,26): error TS2307: Cannot find module '@/hooks/use-toast' or its corresponding type declarations.
+src/components/ui/toaster.tsx(9,31): error TS7031: Binding element 'id' implicitly has an 'any' type.
+src/components/ui/toaster.tsx(9,35): error TS7031: Binding element 'title' implicitly has an 'any' type.
+src/components/ui/toaster.tsx(9,42): error TS7031: Binding element 'description' implicitly has an 'any' type.
+src/components/ui/toaster.tsx(9,55): error TS7031: Binding element 'action' implicitly has an 'any' type.
+src/components/ui/use-toast.ts(1,33): error TS2307: Cannot find module '@/hooks/use-toast' or its corresponding type declarations.
+tailwind.config.ts(4,3): error TS2322: Type '["class"]' is not assignable to type 'DarkModeStrategy | undefined'.
+  Type '["class"]' is not assignable to type '["class", string]'.
+    Source has 1 element(s) but target requires 2.

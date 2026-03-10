@@ -6,26 +6,34 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
 import CubeLoader from "@/components/ui/cube-loader";
 import { MagneticCursor } from "@/components/ui/magnetic-cursor";
+import { useLoading, LoadingProvider } from "@/contexts/LoadingContext";
 import Index from "./pages/Index";
 import Projects from "./pages/Projects";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const PRELOADER_DURATION = 3000; // Show preloader for 3 seconds
 const FADE_DURATION = 800;
 
 function AppContent() {
+  const { splineReady } = useLoading();
   const [fadingOut, setFadingOut] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
 
   useEffect(() => {
-    const showTimer = setTimeout(() => {
+    // Also include a fallback 5-second timer in case spline fails to load or notify
+    let fallbackTimer: ReturnType<typeof setTimeout>;
+    if (splineReady) {
       setFadingOut(true);
-    }, PRELOADER_DURATION);
-
-    return () => clearTimeout(showTimer);
-  }, []);
+    } else {
+      fallbackTimer = setTimeout(() => {
+        setFadingOut(true);
+      }, 5000);
+    }
+    return () => {
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+    };
+  }, [splineReady]);
 
   useEffect(() => {
     if (fadingOut) {
@@ -84,7 +92,9 @@ function AppContent() {
 const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
-      <AppContent />
+      <LoadingProvider>
+        <AppContent />
+      </LoadingProvider>
     </QueryClientProvider>
   );
 };
