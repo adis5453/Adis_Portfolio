@@ -153,6 +153,21 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
             const state = cursorStateRef.current;
             if (!state) return;
 
+            // Check if cursor is inside the footer — if so, hide and don't follow
+            const footerEl = document.getElementById('footer');
+            const footerTop = footerEl ? footerEl.getBoundingClientRect().top : window.innerHeight;
+            const inFooter = event.clientY >= footerTop;
+
+            if (inFooter) {
+                // Clamp target Y to just above footer, fade out cursor
+                state.pos.target.x = event.clientX;
+                state.pos.target.y = footerTop - 20;
+                gsap.to(cursorEl, { opacity: 0, duration: 0.15, overwrite: 'auto' });
+                return;
+            } else {
+                gsap.to(cursorEl, { opacity: 1, duration: 0.15, overwrite: 'auto' });
+            }
+
             state.pos.target.x = event.clientX;
             state.pos.target.y = event.clientY;
 
@@ -162,7 +177,9 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
                 event.clientY >= 0 &&
                 event.clientY <= window.innerHeight;
 
-            gsap.to(cursorEl, { opacity: isInViewport ? 1 : 0, duration: 0.2, overwrite: 'auto' });
+            if (!isInViewport) {
+                gsap.to(cursorEl, { opacity: 0, duration: 0.2, overwrite: 'auto' });
+            }
 
             const target = event.target as HTMLElement;
             const isTextContent =

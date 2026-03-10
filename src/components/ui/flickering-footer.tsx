@@ -310,24 +310,8 @@ const portfolioConfig = {
 export const FlickeringFooter = () => {
     const tablet = useMediaQuery("(max-width: 1024px)");
 
-    const handleFooterEnter = () => {
-        const cursorEl = document.querySelector('.magnetic-cursor') as HTMLElement;
-        if (cursorEl) cursorEl.style.opacity = '0';
-    };
-
-    const handleFooterLeave = () => {
-        const cursorEl = document.querySelector('.magnetic-cursor') as HTMLElement;
-        if (cursorEl) cursorEl.style.opacity = '1';
-    };
-
     return (
-        <footer
-            id="footer"
-            className="w-full pb-0"
-            style={{ cursor: 'auto' }}
-            onMouseEnter={handleFooterEnter}
-            onMouseLeave={handleFooterLeave}
-        >
+        <footer id="footer" className="w-full pb-0">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between p-10">
                 {/* Left: Brand */}
                 <div className="flex flex-col items-start justify-start gap-y-5 max-w-xs mx-0">
