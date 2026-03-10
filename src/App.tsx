@@ -4,7 +4,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { LoadingProvider, useLoading } from "@/contexts/LoadingContext";
 import CubeLoader from "@/components/ui/cube-loader";
 import { MagneticCursor } from "@/components/ui/magnetic-cursor";
 import Index from "./pages/Index";
@@ -13,32 +12,29 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const MIN_LOAD_TIME = 2000;
-const MAX_LOAD_TIME = 8000;
+const PRELOADER_DURATION = 3000; // Show preloader for 3 seconds
 const FADE_DURATION = 800;
 
 function AppContent() {
-  const { splineReady } = useLoading();
-  const [minTimePassed, setMinTimePassed] = useState(false);
-  const [maxTimeExceeded, setMaxTimeExceeded] = useState(false);
   const [fadingOut, setFadingOut] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
 
   useEffect(() => {
-    const minTimer = setTimeout(() => setMinTimePassed(true), MIN_LOAD_TIME);
-    const maxTimer = setTimeout(() => setMaxTimeExceeded(true), MAX_LOAD_TIME);
-    return () => { clearTimeout(minTimer); clearTimeout(maxTimer); };
+    const showTimer = setTimeout(() => {
+      setFadingOut(true);
+    }, PRELOADER_DURATION);
+
+    return () => clearTimeout(showTimer);
   }, []);
 
   useEffect(() => {
-    if (minTimePassed && (splineReady || maxTimeExceeded) && !fadingOut && !loaderDone) {
-      setFadingOut(true);
+    if (fadingOut) {
       const fadeTimer = setTimeout(() => {
         setLoaderDone(true);
       }, FADE_DURATION);
       return () => clearTimeout(fadeTimer);
     }
-  }, [minTimePassed, splineReady, maxTimeExceeded]);
+  }, [fadingOut]);
 
   return (
     <>
@@ -88,9 +84,7 @@ function AppContent() {
 const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
-      <LoadingProvider>
-        <AppContent />
-      </LoadingProvider>
+      <AppContent />
     </QueryClientProvider>
   );
 };
