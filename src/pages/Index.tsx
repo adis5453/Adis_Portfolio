@@ -8,7 +8,7 @@ import TextBlockAnimation from "@/components/ui/text-block-animation";
 import { AnimatedLetterText } from "@/components/ui/portfolio-text";
 import { RollingTextList } from "@/components/ui/rolling-list";
 import { MultiStepForm } from "@/components/ui/multistep-form";
-import { Footer } from "@/components/ui/animated-footer";
+import { FlickeringFooter } from "@/components/ui/flickering-footer";
 import { Mail, Download, ExternalLink, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -204,7 +204,7 @@ const Index = () => {
       </section>
 
       {/* Footer */}
-      <Footer />
+      <FlickeringFooter />
     </div>
   );
 };
