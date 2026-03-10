@@ -11,7 +11,7 @@ import { MultiStepForm } from "@/components/ui/multistep-form";
 import { Footer } from "@/components/ui/animated-footer";
 import { Mail, Download, ExternalLink, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
-import { CursorGlow } from "@/components/CursorGlow";
+
 import { useNavigate } from "react-router-dom";
 
 const ROUTE_MAP: Record<string, string> = {
@@ -33,14 +33,14 @@ const Index = () => {
       <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
         <PillBase onNavigate={handleNavigate} />
       </div>
-      <CursorGlow />
+
       {/* Hero Section */}
       <Card className="w-full min-h-screen rounded-none border-0 bg-card/50 overflow-hidden relative">
         <Spotlight id="spotlight-left" className="-top-40 md:-top-20 !w-[55%] md:!w-[40%]" style={{ left: '10%' }} />
-        <Spotlight 
-          id="spotlight-right" 
-          className="-top-40 md:-top-20 !w-[55%] md:!w-[40%] !animate-spotlight-right" 
-          style={{ right: '30%', left: 'auto' }} 
+        <Spotlight
+          id="spotlight-right"
+          className="-top-40 md:-top-20 !w-[55%] md:!w-[40%] !animate-spotlight-right"
+          style={{ right: '30%', left: 'auto' }}
         />
 
         <div className="flex flex-col md:flex-row min-h-screen md:h-screen w-full">

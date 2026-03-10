@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { LoadingProvider, useLoading } from "@/contexts/LoadingContext";
 import CubeLoader from "@/components/ui/cube-loader";
+import { MagneticCursor } from "@/components/ui/magnetic-cursor";
 import Index from "./pages/Index";
 import Projects from "./pages/Projects";
 import NotFound from "./pages/NotFound";
@@ -60,17 +61,23 @@ function AppContent() {
           transitionDuration: `${FADE_DURATION}ms`,
         }}
       >
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </BrowserRouter>
-        </TooltipProvider>
+        <MagneticCursor
+          magneticFactor={0.55}
+          blendMode="exclusion"
+          cursorSize={40}
+        >
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </BrowserRouter>
+          </TooltipProvider>
+        </MagneticCursor>
       </div>
     </>
   );
