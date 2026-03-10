@@ -36,16 +36,22 @@ const Index = () => {
 
       {/* Hero Section */}
       <Card className="w-full min-h-screen rounded-none border-0 bg-card/50 overflow-hidden relative">
-        <Spotlight id="spotlight-left" className="-top-40 md:-top-20 !w-[55%] md:!w-[40%]" style={{ left: '10%' }} />
+        {/* Left spotlight — aimed at the name from top-left */}
+        <Spotlight
+          id="spotlight-left"
+          className="-top-20 !w-[70%] md:!w-[55%] opacity-0"
+          style={{ left: '-5%' }}
+        />
+        {/* Right spotlight — mirrors from top-right, both converge on name */}
         <Spotlight
           id="spotlight-right"
-          className="-top-40 md:-top-20 !w-[55%] md:!w-[40%] !animate-spotlight-right"
-          style={{ right: '30%', left: 'auto' }}
+          className="-top-20 !w-[70%] md:!w-[55%] !animate-spotlight-right opacity-0"
+          style={{ left: '20%', right: 'auto' }}
         />
 
         <div className="flex flex-col md:flex-row min-h-screen md:h-screen w-full">
-          {/* Left content */}
-          <div className="flex-1 p-6 pt-24 md:p-16 md:pt-16 relative z-10 flex flex-col justify-center text-center md:text-left items-center md:items-start">
+          {/* Left content — shifted right on desktop for better alignment with sparkles */}
+          <div className="flex-1 p-6 pt-24 md:p-16 md:pt-16 md:pl-20 lg:pl-28 relative z-10 flex flex-col justify-center text-center md:text-left items-center md:items-start">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -59,7 +65,7 @@ const Index = () => {
               </h1>
 
               {/* Sparkles effect below name */}
-              <div className="relative w-full md:w-[120%] md:-ml-[10%] h-14 md:h-28 mt-3 md:mt-4" style={{
+              <div className="relative w-full h-14 md:h-28 mt-3 md:mt-4" style={{
                 maskImage: 'radial-gradient(ellipse 80% 100% at 50% 0%, black 25%, transparent 80%)',
                 WebkitMaskImage: 'radial-gradient(ellipse 80% 100% at 50% 0%, black 25%, transparent 80%)',
               }}>
