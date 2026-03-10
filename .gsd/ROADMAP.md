@@ -120,3 +120,17 @@
 **Verification**:
 - `npm run build` passes with no errors
 - Dev server: magnetic cursor, flickering footer, preloader all work
+
+---
+
+### Phase 8: Integrate Modern UI Components
+**Status**: ⬜ Not Started
+**Objective**: Add Modem Animated Footer, Cosmic 404, Integration Showcase (Skills), and Scroll Hero Section. Includes adapting user details into the UI.
+**Depends on**: Phase 7
+
+**Tasks**:
+- [ ] TBD (run /plan 8 to create)
+
+**Verification**:
+- TBD
+
