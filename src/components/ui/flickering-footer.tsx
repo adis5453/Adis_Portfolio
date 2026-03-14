@@ -2,7 +2,6 @@ import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-// Helper function to convert any CSS color to rgba
 const getRGBA = (
     cssColor: React.CSSProperties["color"],
     fallback: string = "rgba(180, 180, 180)",
@@ -19,7 +18,6 @@ const getRGBA = (
             document.body.removeChild(element);
             return computedColor;
         }
-        // For hex/named colors, parse via a temp element
         const el = document.createElement("div");
         el.style.color = cssColor as string;
         document.body.appendChild(el);
@@ -31,7 +29,6 @@ const getRGBA = (
     }
 };
 
-// Helper function to add opacity to an RGB color string
 const colorWithOpacity = (color: string, opacity: number): string => {
     const match = color.match(/(\d+),\s*(\d+),\s*(\d+)/);
     if (match) {
@@ -39,8 +36,6 @@ const colorWithOpacity = (color: string, opacity: number): string => {
     }
     return color;
 };
-
-// --- FlickeringGrid Component ---
 
 interface FlickeringGridProps extends React.HTMLAttributes<HTMLDivElement> {
     squareSize?: number;
@@ -89,25 +84,9 @@ const FlickeringGrid: React.FC<FlickeringGridProps> = ({
             rows: number,
             squares: Float32Array,
             dpr: number,
+            maskData: Uint8ClampedArray | null,
         ) => {
             ctx.clearRect(0, 0, width, height);
-
-            const maskCanvas = document.createElement("canvas");
-            maskCanvas.width = width;
-            maskCanvas.height = height;
-            const maskCtx = maskCanvas.getContext("2d", { willReadFrequently: true });
-            if (!maskCtx) return;
-
-            if (text) {
-                maskCtx.save();
-                maskCtx.scale(dpr, dpr);
-                maskCtx.fillStyle = "white";
-                maskCtx.font = `${fontWeight} ${fontSize}px "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-                maskCtx.textAlign = "center";
-                maskCtx.textBaseline = "middle";
-                maskCtx.fillText(text, width / (2 * dpr), height / (2 * dpr));
-                maskCtx.restore();
-            }
 
             for (let i = 0; i < cols; i++) {
                 for (let j = 0; j < rows; j++) {
@@ -116,8 +95,13 @@ const FlickeringGrid: React.FC<FlickeringGridProps> = ({
                     const squareWidth = squareSize * dpr;
                     const squareHeight = squareSize * dpr;
 
-                    const maskData = maskCtx.getImageData(x, y, squareWidth, squareHeight).data;
-                    const hasText = maskData.some((value, index) => index % 4 === 0 && value > 0);
+                    let hasText = false;
+                    if (maskData) {
+                        const index = (y * width + x) * 4;
+                        if (index >= 0 && index < maskData.length) {
+                             hasText = maskData[index] > 0 || maskData[index + 3] > 0;
+                        }
+                    }
 
                     const opacity = squares[i * rows + j];
                     const finalOpacity = hasText ? Math.min(1, opacity * 3 + 0.4) : opacity;
@@ -127,7 +111,7 @@ const FlickeringGrid: React.FC<FlickeringGridProps> = ({
                 }
             }
         },
-        [memoizedColor, squareSize, gridGap, text, fontSize, fontWeight],
+        [memoizedColor, squareSize, gridGap],
     );
 
     const setupCanvas = useCallback(
@@ -145,9 +129,28 @@ const FlickeringGrid: React.FC<FlickeringGridProps> = ({
                 squares[i] = Math.random() * maxOpacity;
             }
 
-            return { cols, rows, squares, dpr };
+            let maskData: Uint8ClampedArray | null = null;
+            if (text) {
+                const maskCanvas = document.createElement("canvas");
+                maskCanvas.width = canvas.width;
+                maskCanvas.height = canvas.height;
+                const maskCtx = maskCanvas.getContext("2d", { willReadFrequently: true });
+                if (maskCtx && maskCanvas.width > 0 && maskCanvas.height > 0) {
+                   maskCtx.save();
+                   maskCtx.scale(dpr, dpr);
+                   maskCtx.fillStyle = "white";
+                   maskCtx.font = `${fontWeight} ${fontSize}px "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+                   maskCtx.textAlign = "center";
+                   maskCtx.textBaseline = "middle";
+                   maskCtx.fillText(text, width / 2, height / 2);
+                   maskCtx.restore();
+                   maskData = maskCtx.getImageData(0, 0, canvas.width, canvas.height).data;
+                }
+            }
+
+            return { cols, rows, squares, dpr, maskData };
         },
-        [squareSize, gridGap, maxOpacity],
+        [squareSize, gridGap, maxOpacity, text, fontSize, fontWeight],
     );
 
     const updateSquares = useCallback(
@@ -197,6 +200,7 @@ const FlickeringGrid: React.FC<FlickeringGridProps> = ({
                 gridParams.rows,
                 gridParams.squares,
                 gridParams.dpr,
+                gridParams.maskData,
             );
             animationFrameId = requestAnimationFrame(animate);
         };
@@ -245,8 +249,6 @@ const FlickeringGrid: React.FC<FlickeringGridProps> = ({
     );
 };
 
-// --- useMediaQuery Hook ---
-
 function useMediaQuery(query: string) {
     const [value, setValue] = useState(false);
 
@@ -271,8 +273,6 @@ function useMediaQuery(query: string) {
     return value;
 }
 
-// --- Portfolio Footer Config ---
-
 const portfolioConfig = {
     name: "Aditya Singh",
     role: "Full Stack Developer",
@@ -289,8 +289,8 @@ const portfolioConfig = {
         {
             title: "Connect",
             links: [
-                { id: 3, title: "GitHub", url: "https://github.com" },
-                { id: 4, title: "LinkedIn", url: "https://linkedin.com" },
+                { id: 3, title: "GitHub", url: "https://github.com/adis5453" },
+                { id: 4, title: "LinkedIn", url: "https://linkedin.com/in/adis5453" },
                 { id: 5, title: "Email", url: "mailto:Adis5453@gmail.com" },
             ],
         },
@@ -298,67 +298,84 @@ const portfolioConfig = {
             title: "Navigation",
             links: [
                 { id: 6, title: "Home", url: "/" },
-                { id: 7, title: "Projects", url: "/projects" },
-                { id: 8, title: "Contact", url: "mailto:Adis5453@gmail.com" },
+                { id: 7, title: "Phone", url: "tel:+918530051908" },
+                { id: 8, title: "Projects", url: "/projects" },
             ],
         },
     ],
 };
 
-// --- Exported Footer Component ---
-
 export const FlickeringFooter = () => {
     const tablet = useMediaQuery("(max-width: 1024px)");
 
     return (
-        <footer id="footer" className="w-full pb-0">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between p-10">
-                {/* Left: Brand */}
-                <div className="flex flex-col items-start justify-start gap-y-5 max-w-xs mx-0">
-                    <div className="flex items-center gap-2">
-                        <span className="text-xl font-semibold text-primary">{portfolioConfig.name}</span>
+        <footer id="footer" className="w-full pb-0 relative">
+            <div className="max-w-7xl mx-auto w-full px-6 lg:px-8 pt-10">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between">
+                    <div className="flex flex-col items-start justify-start gap-y-5 max-w-xs mx-0">
+                        <div className="flex items-center gap-2">
+                            <span className="text-xl font-semibold text-primary">{portfolioConfig.name}</span>
+                        </div>
+                        <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
+                            {portfolioConfig.role}
+                        </p>
+                        <p className="tracking-tight text-muted-foreground font-medium text-sm">
+                            {portfolioConfig.description}
+                        </p>
                     </div>
-                    <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
-                        {portfolioConfig.role}
-                    </p>
-                    <p className="tracking-tight text-muted-foreground font-medium text-sm">
-                        {portfolioConfig.description}
-                    </p>
+
+                    <div className="pt-10 md:pt-0 md:w-1/2">
+                        <div className="flex flex-col items-start justify-start md:flex-row md:justify-between gap-y-10 md:gap-y-0">
+                            {portfolioConfig.footerLinks.map((column, columnIndex) => (
+                                <ul key={columnIndex} className="flex flex-col gap-y-3">
+                                    <li className="mb-2 text-sm font-semibold text-primary">
+                                        {column.title}
+                                    </li>
+                                    {column.links.map((link) => (
+                                        <li
+                                            key={link.id}
+                                            className="group inline-flex cursor-pointer items-center justify-start gap-1 text-[15px]/snug text-muted-foreground"
+                                        >
+                                            <a
+                                                href={link.url}
+                                                target={link.url.startsWith("http") ? "_blank" : undefined}
+                                                rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                                                className="hover:text-foreground transition-colors duration-300"
+                                            >
+                                                {link.title}
+                                            </a>
+                                            <div className="flex size-4 items-center justify-center border border-border rounded translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100">
+                                                <ChevronRight className="h-3 w-3" />
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            ))}
+                        </div>
+                    </div>
                 </div>
 
-                {/* Right: Link columns */}
-                <div className="pt-5 md:w-1/2">
-                    <div className="flex flex-col items-start justify-start md:flex-row md:items-center md:justify-between gap-y-5 lg:pl-10">
-                        {portfolioConfig.footerLinks.map((column, columnIndex) => (
-                            <ul key={columnIndex} className="flex flex-col gap-y-2">
-                                <li className="mb-2 text-sm font-semibold text-primary">
-                                    {column.title}
-                                </li>
-                                {column.links.map((link) => (
-                                    <li
-                                        key={link.id}
-                                        className="group inline-flex cursor-pointer items-center justify-start gap-1 text-[15px]/snug text-muted-foreground"
-                                    >
-                                        <a
-                                            href={link.url}
-                                            target={link.url.startsWith("http") ? "_blank" : undefined}
-                                            rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                                        >
-                                            {link.title}
-                                        </a>
-                                        <div className="flex size-4 items-center justify-center border border-border rounded translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100">
-                                            <ChevronRight className="h-4 w-4" />
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
-                        ))}
-                    </div>
+                {/* Bottom line separator */}
+                <div className="w-full h-px bg-border/40 mt-16 mb-8" />
+                
+                <div className="flex flex-col md:flex-row items-center justify-between text-sm text-foreground/50 z-20 gap-4 mb-12">
+                    <p>
+                        © {new Date().getFullYear()} Aditya Singh. All rights reserved.
+                    </p>
+                    <nav className="flex gap-4">
+                        <a
+                            href="https://adis5.netlify.app"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-foreground transition-colors duration-300"
+                        >
+                            Crafted by Aditya Singh
+                        </a>
+                    </nav>
                 </div>
             </div>
 
-            {/* Flickering Grid Section */}
-            <div className="w-full h-48 md:h-64 relative mt-24 z-0">
+            <div className="w-full h-32 md:h-48 relative z-0">
                 <div className="absolute inset-0 bg-gradient-to-t from-transparent to-background z-10 from-40%" />
                 <div className="absolute inset-0 mx-6">
                     <FlickeringGrid

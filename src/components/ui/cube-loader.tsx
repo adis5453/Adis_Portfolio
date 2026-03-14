@@ -4,7 +4,7 @@ import React from 'react'
 
 export default function CubeLoader() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-background gap-8">
+    <div className='flex flex-col items-center justify-center w-full h-full gap-12 p-12 bg-transparent perspective-container'>
 
       {/* 3D Scene Wrapper */}
       <div className="relative w-48 h-48" style={{ perspective: '600px' }}>
@@ -55,10 +55,10 @@ export default function CubeLoader() {
 
       {/* Loading Text */}
       <div className="text-center space-y-2">
-        <p className="text-lg font-mono tracking-widest text-foreground relative">
+        <h3 className='text-sm font-semibold tracking-[0.3em] text-foreground uppercase'>
           Loading
           <span className="animate-glitch-text absolute inset-0 text-primary/50 font-mono tracking-widest">Loading</span>
-        </p>
+        </h3>
         <p className="text-xs text-muted-foreground tracking-wide">
           Preparing your experience, please wait…
         </p>

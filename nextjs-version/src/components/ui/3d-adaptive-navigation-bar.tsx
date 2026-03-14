@@ -10,6 +10,7 @@ interface NavItem {
 interface PillBaseProps {
   items?: NavItem[]
   onNavigate?: (id: string) => void
+  defaultActive?: string
 }
 
 export const PillBase: React.FC<PillBaseProps> = ({
@@ -20,8 +21,9 @@ export const PillBase: React.FC<PillBaseProps> = ({
     { label: 'Resume', id: 'resume' },
   ],
   onNavigate,
+  defaultActive,
 }) => {
-  const [activeSection, setActiveSection] = useState(items[0]?.id || 'home')
+  const [activeSection, setActiveSection] = useState(defaultActive || items[0]?.id || 'home')
   const [expanded, setExpanded] = useState(false)
   const collapseTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -108,7 +110,7 @@ export const PillBase: React.FC<PillBaseProps> = ({
                       key={item.id}
                       onClick={() => handleSectionClick(item.id)}
                       className={`
-                        relative px-4 md:px-5 py-1.5 text-sm rounded-full border-none outline-none whitespace-nowrap
+                        relative px-3 md:px-5 py-1.5 text-xs md:text-sm rounded-full border-none outline-none whitespace-nowrap
                         transition-colors duration-200 cursor-pointer
                         ${isActive
                           ? 'font-semibold text-foreground'

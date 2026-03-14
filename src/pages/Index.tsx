@@ -11,6 +11,7 @@ import { MultiStepForm } from "@/components/ui/multistep-form";
 import { Footer as ModemAnimatedFooter } from "@/components/ui/modem-animated-footer";
 import { IntegrationShowcase, integrationsData } from "@/components/ui/integration-showcase";
 import { WordHeroPage } from "@/components/ui/scroll-hero-section";
+import { ResumeAccordion } from "@/components/ui/accordion-02-1";
 import { Mail, Download, ExternalLink, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -19,12 +20,20 @@ import { useNavigate } from "react-router-dom";
 const ROUTE_MAP: Record<string, string> = {
   home: "/",
   projects: "/projects",
+  resume: "/resume",
 };
 
 const Index = () => {
   const navigate = useNavigate();
 
   const handleNavigate = (id: string) => {
+    if (id === "about") {
+      const element = document.getElementById("about");
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+      return;
+    }
     const route = ROUTE_MAP[id];
     if (route) navigate(route);
   };
@@ -88,8 +97,8 @@ const Index = () => {
                 />
               </div>
               <p className="mt-4 md:mt-6 text-sm md:text-lg text-muted-foreground max-w-md leading-relaxed mx-auto md:mx-0">
-                Building scalable web applications with React, Node.js & Spring Boot.
-                Crafting products like{" "}
+                Crafting high-performance web applications with React, Node.js & Spring Boot.
+                Building dynamic products like{" "}
                 <a
                   href="https://arisehrm.in"
                   target="_blank"
@@ -148,10 +157,26 @@ const Index = () => {
 
       <WordHeroPage />
 
+      {/* The Details Section holding the Accordion (Moved from About Page) */}
+      <section id="about" className="w-full bg-background relative z-30 pt-16 pb-32">
+        <div className="container mx-auto px-6 md:px-12 lg:px-24">
+          <div className="mb-16">
+            <h2 className="text-3xl md:text-5xl font-black text-foreground tracking-tight mb-4">THE ARCHITECTURE<br/>OF A DEVELOPER</h2>
+            <div className="w-20 h-1 bg-primary mb-6"></div>
+            <p className="text-foreground/70 font-mono text-sm max-w-2xl">
+              Exploring the structured breakdown of my technical journey, professional experience, and the tools I utilize to bridge creativity with code.
+            </p>
+          </div>
+          <ResumeAccordion />
+        </div>
+      </section>
+
       <IntegrationShowcase
         title="My ~Tech~ Arsenal"
         subtitle="I build robust applications using industry-standard tools and frameworks."
         integrations={integrationsData}
+        illustrationSrc="/tech-arsenal-ai.png"
+        illustrationAlt="Strategy Illustration"
       />
 
       {/* Process Section */}

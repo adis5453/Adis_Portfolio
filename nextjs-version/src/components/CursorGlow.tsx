@@ -14,16 +14,26 @@ export function CursorGlow() {
     const isTouchDevice = "ontouchstart" in window;
     if (isTouchDevice) return;
 
+    let rafId: number | null = null;
+    let pendingX = 0;
+    let pendingY = 0;
+
     const handleMouseMove = (e: MouseEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
-      if (!visible) setVisible(true);
+      pendingX = e.clientX;
+      pendingY = e.clientY;
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        x.set(pendingX);
+        y.set(pendingY);
+        if (!visible) setVisible(true);
+      });
     };
 
     const handleMouseLeave = () => setVisible(false);
     const handleMouseEnter = () => setVisible(true);
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
 
@@ -31,6 +41,7 @@ export function CursorGlow() {
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, [visible, x, y]);
 

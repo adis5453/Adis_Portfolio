@@ -60,12 +60,8 @@ function PreloaderContent({ children }: { children: React.ReactNode }) {
                 }}
             >
                 <MagneticCursor
-                    magneticFactor={0.5}
-                    lerpAmount={0.3}
-                    hoverPadding={16}
                     cursorSize={20}
                     cursorColor="white"
-                    blendMode="difference"
                 >
                     {children}
                 </MagneticCursor>

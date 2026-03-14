@@ -23,21 +23,22 @@ export function WordHeroPage({
     startVh = 50,
     spaceVh = 50,
     debug = false,
-    taglineHTML = `building scalable impact.<br />`,
 }: ShipStickyHeaderProps) {
     useEffect(() => {
-        const root = document.documentElement;
-        root.dataset.theme = theme;
-        root.dataset.animate = String(animate);
-        root.dataset.debug = String(debug);
-        root.style.setProperty('--hue', String(hue));
-        root.style.setProperty('--start', `${startVh}vh`);
-        root.style.setProperty('--space', `${spaceVh}vh`);
-    }, [theme, animate, debug, hue, startVh, spaceVh]);
+        // We scope Custom Properties to the container itself rather than the root HTML
+        const container = document.getElementById('word-hero-wrapper');
+        if (container) {
+            container.style.setProperty('--hue', String(hue));
+            container.style.setProperty('--start', `${startVh}vh`);
+            container.style.setProperty('--space', `${spaceVh}vh`);
+        }
+    }, [hue, startVh, spaceVh]);
 
     return (
         <div
+            id="word-hero-wrapper"
             className="word-hero-container w-full relative z-10"
+            data-animate={String(animate)}
             style={
                 {
                     ['--count' as any]: items.length,
@@ -60,15 +61,6 @@ export function WordHeroPage({
                     </ul>
                 </section>
             </header>
-
-            <main className="word-hero-main">
-                <section>
-                    <p
-                        className="fluid text-center text-xl md:text-3xl font-medium text-muted-foreground tracking-tight"
-                        dangerouslySetInnerHTML={{ __html: taglineHTML }}
-                    />
-                </section>
-            </main>
 
             <style dangerouslySetInnerHTML={{
                 __html: `
@@ -111,7 +103,7 @@ export function WordHeroPage({
           display: flex;
           align-items: center;
           width: 100%;
-          margin-bottom: var(--space);
+          margin-bottom: 0;
         }
         
         .word-hero-container header section {
@@ -142,27 +134,6 @@ export function WordHeroPage({
           color: transparent;
           background-clip: text;
           -webkit-background-clip: text;
-        }
-
-        .word-hero-container main {
-          width: 100%; height: 50vh; position: relative; z-index: 2; 
-        }
-
-        .word-hero-container main section {
-          height: 100%; width: 100%; display: flex; place-items: center; justify-content: center;
-        }
-
-        @supports (animation-timeline: view()) {
-          html[data-animate='true'] .word-hero-main { view-timeline: --section; }
-          html[data-animate='true'] .word-hero-main section p {
-            position: fixed; top: 50%; left: 50%; translate: -50% -50%;
-            animation: reveal both ease-in-out;
-            animation-timeline: --section;
-            animation-range: entry 50%;
-          }
-          @keyframes switch { to { color: var(--switch); } }
-          @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
-          @keyframes grow { to { scale: 1; border-radius: 0; } }
         }
       `}} />
         </div>

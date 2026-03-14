@@ -1,11 +1,11 @@
 "use client";
-import React, { useId } from "react";
+import React, { useId, useRef } from "react";
 import { useEffect, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import type { Container, SingleOrMultiple } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
 import { cn } from "@/lib/utils";
-import { motion, useAnimation } from "framer-motion";
+import { motion, useAnimation, useInView } from "framer-motion";
 
 type ParticlesProps = {
   id?: string;
@@ -40,20 +40,39 @@ export const SparklesCore = (props: ParticlesProps) => {
   }, []);
   const controls = useAnimation();
 
+  const particlesRef = useRef<Container | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { margin: "200px" });
+
   const particlesLoaded = async (container?: Container) => {
     if (container) {
+      particlesRef.current = container;
       controls.start({
         opacity: 1,
         transition: {
           duration: 1,
         },
       });
+      if (!isInView) {
+        container.pause();
+      }
     }
   };
 
+  useEffect(() => {
+    if (particlesRef.current) {
+      if (isInView) {
+        particlesRef.current.play();
+      } else {
+        particlesRef.current.pause();
+      }
+    }
+  }, [isInView]);
+
   const generatedId = useId();
+
   return (
-    <motion.div animate={controls} className={cn("opacity-0", className)}>
+    <motion.div ref={containerRef} animate={controls} className={cn("opacity-0", className)}>
       {init && (
         <Particles
           id={id || generatedId}
@@ -69,7 +88,7 @@ export const SparklesCore = (props: ParticlesProps) => {
               enable: false,
               zIndex: 1,
             },
-            fpsLimit: 120,
+            fpsLimit: 60,
             interactivity: {
               events: {
                 onClick: {

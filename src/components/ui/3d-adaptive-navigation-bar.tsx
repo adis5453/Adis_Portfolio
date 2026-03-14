@@ -9,6 +9,7 @@ interface NavItem {
 interface PillBaseProps {
   items?: NavItem[]
   onNavigate?: (id: string) => void
+  defaultActive?: string
 }
 
 export const PillBase: React.FC<PillBaseProps> = ({
@@ -19,8 +20,9 @@ export const PillBase: React.FC<PillBaseProps> = ({
     { label: 'Resume', id: 'resume' },
   ],
   onNavigate,
+  defaultActive,
 }) => {
-  const [activeSection, setActiveSection] = useState(items[0]?.id || 'home')
+  const [activeSection, setActiveSection] = useState(defaultActive || items[0]?.id || 'home')
   const [expanded, setExpanded] = useState(false)
   const collapseTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 

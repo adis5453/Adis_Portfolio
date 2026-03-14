@@ -28,7 +28,7 @@ interface FooterProps {
 
 export const Footer = ({
     brandName = "Aditya Singh",
-    brandDescription = "Full Stack Developer building scalable applications with React, Node.js & Spring Boot. Crafting products like Arise HRM & Appointify.",
+    brandDescription = "Full Stack Developer engineering fast, interactive digital experiences. Crafting products like Arise HRM & Appointify.",
     socialLinks = [],
     navLinks = [],
     creatorName = "Aditya Singh",
@@ -100,23 +100,7 @@ export const Footer = ({
                         </div>
                     </div>
 
-                    <div className="mt-20 md:mt-24 flex flex-col gap-2 md:gap-1 items-center justify-center md:flex-row md:items-center md:justify-between px-4 md:px-0">
-                        <p className="text-base text-muted-foreground text-center md:text-left">
-                            ©{new Date().getFullYear()} {brandName}. All rights reserved.
-                        </p>
-                        {creatorName && creatorUrl && (
-                            <nav className="flex gap-4">
-                                <a
-                                    href={creatorUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-base text-muted-foreground hover:text-foreground transition-colors duration-300 hover:font-medium"
-                                >
-                                    Crafted by {creatorName}
-                                </a>
-                            </nav>
-                        )}
-                    </div>
+                    <div className="mt-20 md:mt-24 md:px-0"></div>
                 </div>
 
                 {/* Large background text */}
@@ -130,14 +114,23 @@ export const Footer = ({
                     {brandName.toUpperCase()}
                 </div>
 
-                {/* Bottom logo */}
-                <div className="absolute hover:border-foreground duration-400 drop-shadow-[0_0px_20px_rgba(0,0,0,0.5)] dark:drop-shadow-[0_0px_20px_rgba(255,255,255,0.3)] bottom-24 md:bottom-20 backdrop-blur-sm rounded-3xl bg-background/60 left-1/2 border-2 border-border flex items-center justify-center p-3 -translate-x-1/2 z-10 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                    <div className="w-12 sm:w-16 md:w-24 h-12 sm:h-16 md:h-24 bg-gradient-to-br from-foreground to-foreground/80 rounded-2xl flex items-center justify-center shadow-lg">
+                {/* Bottom logo (Resume Download) */}
+                <a 
+                    href="/adis_resume.pdf" 
+                    download="Aditya_Singh_Resume.pdf"
+                    className="absolute group hover:border-foreground duration-400 drop-shadow-[0_0px_20px_rgba(0,0,0,0.5)] dark:drop-shadow-[0_0px_20px_rgba(255,255,255,0.3)] bottom-24 md:bottom-20 backdrop-blur-sm rounded-3xl bg-background/60 left-1/2 border-2 border-border flex items-center justify-center p-3 -translate-x-1/2 z-10 cursor-pointer"
+                >
+                    <div className="w-12 sm:w-16 md:w-24 h-12 sm:h-16 md:h-24 bg-gradient-to-br from-foreground to-foreground/80 rounded-2xl flex items-center justify-center shadow-lg relative">
                         {brandIcon || (
                             <NotepadTextDashed className="w-8 sm:w-10 md:w-14 h-8 sm:h-10 md:h-14 text-background drop-shadow-lg" />
                         )}
+                        {/* Tooltip */}
+                        <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap bg-foreground text-background text-xs font-bold px-3 py-1.5 rounded-md">
+                            Download Resume
+                            <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-foreground"></div>
+                        </div>
                     </div>
-                </div>
+                </a>
 
                 {/* Bottom line */}
                 <div className="absolute bottom-32 sm:bottom-34 backdrop-blur-sm h-1 bg-gradient-to-r from-transparent via-border to-transparent w-full left-1/2 -translate-x-1/2"></div>

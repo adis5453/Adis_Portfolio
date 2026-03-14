@@ -1,5 +1,8 @@
 "use client";
 import * as React from "react";
+import Image from "next/image";
+import { PillBase } from "./3d-adaptive-navigation-bar";
+import { useRouter } from "next/navigation";
 
 interface ProjectData {
     title: string;
@@ -7,43 +10,41 @@ interface ProjectData {
     category: string;
     year: string;
     description: string;
+    url?: string;
 }
 
 const PROJECT_DATA: ProjectData[] = [
     {
-        title: "Redroom Gesture 14",
-        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop",
-        category: "Concept Series",
+        title: "Arise HRM",
+        image: "/project-arise-hd.png",
+        category: "Enterprise SPA • arisehrm.in",
         year: "2025",
-        description: "Expressive motion study",
+        description: "Built with React 18, TypeScript, Supabase. Features Multi-factor Auth, RBAC, RLS, GPS-based smart attendance, automated payroll, and an interactive workforce analytics dashboard.",
+        url: "https://arisehrm.in",
     },
     {
-        title: "Shadowwear 6AM",
-        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1887&auto=format&fit=crop",
-        category: "Photography",
+        title: "Appointify",
+        image: "/project-appointify-hd.png",
+        category: "SaaS Platform • appointify.in",
         year: "2024",
-        description: "Urban portrait series",
+        description: "React, TS, Vite & shadcn-ui. Full-stack appointment & queue management for 50+ merchants. Flexible DB for time-slots & live queues solving 1000+ daily appointments. Optimized SQL.",
+        url: "https://appointify.in",
     },
     {
-        title: "Blur Formation 03",
-        image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1964&auto=format&fit=crop",
-        category: "Kinetic Study",
+        title: "Smart RD System",
+        image: "/project-smartrd-hd.png",
+        category: "FinTech Platform • rdsys.vercel.app",
+        year: "2026",
+        description: "React, Node, PostgreSQL/Supabase. Custom backend and frontend architecture. Features real-time passbook ledger, automated receipt generation, and secure CRUD operations.",
+        url: "https://rdsys.vercel.app",
+    },
+    {
+        title: "Bloopha",
+        image: "/project-bloopha-hd.png",
+        category: "Next.js Web App • bloopha.com",
         year: "2024",
-        description: "Motion blur experiment",
-    },
-    {
-        title: "Sunglass Operator",
-        image: "https://images.unsplash.com/photo-1572495641004-28421ae52e52?q=80&w=1887&auto=format&fit=crop",
-        category: "Editorial Motion",
-        year: "2023",
-        description: "Fashion editorial piece",
-    },
-    {
-        title: "Azure Figure 5",
-        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1896&auto=format&fit=crop",
-        category: "Visual Research",
-        year: "2024",
-        description: "Color theory exploration",
+        description: "High-performance, server-side rendered marketing suite built with Next.js and Tailwind CSS. Features interactive lead capture forms and strict mobile-first design principles.",
+        url: "https://bloopha.com",
     },
 ];
 
@@ -76,6 +77,20 @@ const getProjectNumber = (index: number) => {
 };
 
 export function Component() {
+    const router = useRouter();
+
+    const handleNavigate = (id: string) => {
+        const route: Record<string, string> = {
+            home: "/",
+            about: "/?scrollTo=about",
+            projects: "/projects",
+            resume: "/resume",
+        };
+        if (route[id]) {
+            router.push(route[id]);
+        }
+    };
+
     const [visibleRange, setVisibleRange] = React.useState({
         min: -CONFIG.BUFFER_SIZE,
         max: CONFIG.BUFFER_SIZE,
@@ -113,7 +128,7 @@ export function Component() {
         const target = (-scroll - index * height) * 0.2;
         current = lerp(current, target, 0.1);
         if (Math.abs(current - target) > 0.01) {
-            img.style.transform = `translateY(${current}px) scale(1.5)`;
+            img.style.transform = `translateY(${current}px)`;
             img.dataset.parallaxCurrent = current.toString();
         }
     };
@@ -260,6 +275,11 @@ export function Component() {
 
     return (
         <div className="fixed inset-0 overflow-hidden bg-background text-foreground select-none">
+            {/* Global Navigation Bar */}
+            <div className="absolute top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-auto">
+                <PillBase onNavigate={handleNavigate} defaultActive="projects" />
+            </div>
+
             {/* Main project images */}
             <div className="parallax-container absolute inset-0">
                 {indices.map((i) => {
@@ -273,10 +293,13 @@ export function Component() {
                                 else projectsRef.current.delete(i);
                             }}
                         >
-                            <img
+                            <Image
                                 src={data.image}
                                 alt={data.title}
-                                className="absolute inset-0 w-full h-full object-cover will-change-transform"
+                                fill
+                                quality={100}
+                                unoptimized
+                                className="absolute inset-0 object-cover will-change-transform image-rendering-high-quality"
                             />
                         </div>
                     );
@@ -285,9 +308,9 @@ export function Component() {
 
             {/* Sidebar minimap + info */}
             <div className="absolute right-6 top-1/2 -translate-y-1/2 z-10 flex gap-4 items-start">
-                <div className="flex flex-col gap-0">
+                <div className="flex flex-col gap-4">
                     {/* Minimap thumbnails */}
-                    <div className="relative w-[100px] h-[250px] overflow-hidden rounded-md border border-border/30">
+                    <div className="relative w-[120px] h-[300px] overflow-hidden rounded-xl border border-white/10 shadow-2xl">
                         {indices.map((i) => {
                             const data = getProjectData(i);
                             return (
@@ -299,10 +322,13 @@ export function Component() {
                                         else minimapRef.current.delete(i);
                                     }}
                                 >
-                                    <img
+                                    <Image
                                         src={data.image}
                                         alt={data.title}
-                                        className="absolute inset-0 w-full h-full object-cover will-change-transform"
+                                        fill
+                                        quality={100}
+                                        unoptimized
+                                        className="absolute inset-0 object-cover will-change-transform"
                                     />
                                 </div>
                             );
@@ -310,31 +336,45 @@ export function Component() {
                     </div>
 
                     {/* Info panel */}
-                    <div className="relative w-[200px] h-[250px] overflow-hidden">
+                    <div className="relative w-[300px] h-[250px] overflow-hidden rounded-xl bg-black/60 backdrop-blur-xl border border-white/10 shadow-2xl">
                         {indices.map((i) => {
                             const data = getProjectData(i);
                             const num = getProjectNumber(i);
                             return (
                                 <div
                                     key={`info-${i}`}
-                                    className="absolute inset-0 flex flex-col justify-center px-3"
+                                    className="absolute inset-0 flex flex-col justify-center p-6"
                                     ref={(el) => {
                                         if (el) infoRef.current.set(i, el);
                                         else infoRef.current.delete(i);
                                     }}
                                 >
-                                    <div className="flex items-baseline gap-2 mb-1">
-                                        <span className="text-xs font-mono text-muted-foreground">{num}</span>
-                                        <span className="text-sm font-semibold text-foreground tracking-tight">{data.title}</span>
+                                    <div className="flex items-baseline gap-2 mb-2">
+                                        <span className="text-sm font-mono text-primary/80">{num}</span>
+                                        <span className="text-lg font-bold text-white tracking-tight">{data.title}</span>
                                     </div>
-                                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                                        <span>{data.category}</span>
+                                    <div className="flex items-center gap-2 text-xs font-medium text-white/60 mb-3">
+                                        <span className="bg-white/10 px-2 py-1 rounded-md">{data.category}</span>
                                         <span>·</span>
                                         <span>{data.year}</span>
                                     </div>
-                                    <div className="mt-1">
-                                        <span className="text-xs text-muted-foreground/70">{data.description}</span>
+                                    <div className="mt-1 flex-grow">
+                                        <p className="text-sm text-white/80 leading-relaxed line-clamp-3">{data.description}</p>
                                     </div>
+                                    {data.url && (
+                                        <div className="mt-4">
+                                            <a 
+                                                href={data.url} 
+                                                target="_blank" 
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 text-xs font-semibold text-primary/90 hover:text-primary transition-colors bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-full border border-primary/20 pointer-events-auto"
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                Visit Live Site
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                                            </a>
+                                        </div>
+                                    )}
                                 </div>
                             );
                         })}

@@ -9,6 +9,7 @@ import { MagneticCursor } from "@/components/ui/magnetic-cursor";
 import { useLoading, LoadingProvider } from "@/contexts/LoadingContext";
 import Index from "./pages/Index";
 import Projects from "./pages/Projects";
+import Resume from "./pages/Resume";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -79,6 +80,7 @@ function AppContent() {
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/projects" element={<Projects />} />
+                <Route path="/resume" element={<Resume />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </BrowserRouter>

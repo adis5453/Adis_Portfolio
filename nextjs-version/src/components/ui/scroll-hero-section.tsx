@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 type Theme = 'system' | 'light' | 'dark';
 
@@ -25,52 +25,59 @@ export function WordHeroPage({
     startVh = 50,
     spaceVh = 50,
     debug = false,
-    taglineHTML = `building scalable impact.<br />`,
 }: ShipStickyHeaderProps) {
+    const containerRef = useRef<HTMLDivElement>(null);
+
     useEffect(() => {
-        const root = document.documentElement;
-        root.dataset.theme = theme;
-        root.dataset.animate = String(animate);
-        root.dataset.debug = String(debug);
-        root.style.setProperty('--hue', String(hue));
-        root.style.setProperty('--start', `${startVh}vh`);
-        root.style.setProperty('--space', `${spaceVh}vh`);
-    }, [theme, animate, debug, hue, startVh, spaceVh]);
+        const container = containerRef.current;
+        if (!container) return;
+        container.style.setProperty('--hue', String(hue));
+        container.style.setProperty('--start', `${startVh}vh`);
+        container.style.setProperty('--space', `${spaceVh}vh`);
+    }, [hue, startVh, spaceVh]);
+
+    // On mobile, background-attachment:fixed is broken on iOS/Android.
+    // We track scroll position manually and expose it as a CSS var so the
+    // gradient can replicate the "fixed" effect using scroll-relative math.
+    useEffect(() => {
+        const isMobile = window.matchMedia('(max-width: 767px)').matches;
+        if (!isMobile) return;
+
+        const container = containerRef.current;
+        if (!container) return;
+
+        const onScroll = () => {
+            container.style.setProperty('--scroll-y', `${window.scrollY}px`);
+        };
+        onScroll(); // set initial value
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     return (
         <div
+            id="word-hero-wrapper"
+            ref={containerRef}
             className="word-hero-container w-full relative z-10"
+            data-animate={String(animate)}
             style={
                 {
                     ['--count' as any]: items.length,
+                    ['--scroll-y' as any]: '0px',
                 } as React.CSSProperties
             }
         >
             <header className="content fluid">
                 <section className="content pt-[20vh] pb-[20vh]">
-                    <h1 className="sr-only sm:not-sr-only text-center w-full">
-                        <span aria-hidden="true" className="text-3xl md:text-5xl font-bold tracking-tight text-muted-foreground mr-4">You can master </span>
-                        <span className="sr-only">You can master everything.</span>
-                    </h1>
-
                     <ul aria-hidden="true" className="word-list">
                         {items.map((word, i) => (
-                            <li key={i} style={{ ['--i' as any]: i } as React.CSSProperties} className="text-5xl md:text-7xl font-black tracking-tighter">
+                            <li key={i} style={{ ['--i' as any]: i } as React.CSSProperties} className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter">
                                 {word}
                             </li>
                         ))}
                     </ul>
                 </section>
             </header>
-
-            <main className="word-hero-main">
-                <section>
-                    <p
-                        className="fluid text-center text-xl md:text-3xl font-medium text-muted-foreground tracking-tight"
-                        dangerouslySetInnerHTML={{ __html: taglineHTML }}
-                    />
-                </section>
-            </main>
 
             <style dangerouslySetInnerHTML={{
                 __html: `
@@ -88,8 +95,9 @@ export function WordHeroPage({
           --font-ratio-max: 1.33;
           --font-width-min: 375;
           --font-width-max: 1500;
+          --scroll-y: 0px;
         }
-        
+
         .word-hero-container .fluid {
           --fluid-min: calc(var(--font-size-min) * pow(var(--font-ratio-min), var(--font-level, 0)));
           --fluid-max: calc(var(--font-size-max) * pow(var(--font-ratio-max), var(--font-level, 0)));
@@ -113,13 +121,13 @@ export function WordHeroPage({
           display: flex;
           align-items: center;
           width: 100%;
-          margin-bottom: var(--space);
+          margin-bottom: 0;
         }
-        
+
         .word-hero-container header section {
-          display: flex; 
+          display: flex;
           width: 100%;
-          align-items: center; 
+          align-items: center;
           justify-content: center;
           flex-direction: column;
           gap: 1rem;
@@ -132,6 +140,7 @@ export function WordHeroPage({
           align-items: center;
         }
 
+        /* Desktop: use CSS background-attachment:fixed — works perfectly */
         .word-hero-container li {
           --dimmed: rgba(255, 255, 255, 0.2);
           background: linear-gradient(
@@ -144,29 +153,30 @@ export function WordHeroPage({
           color: transparent;
           background-clip: text;
           -webkit-background-clip: text;
+          will-change: background-position;
         }
 
-        .word-hero-container main {
-          width: 100%; height: 50vh; position: relative; z-index: 2; 
-        }
-
-        .word-hero-container main section {
-          height: 100%; width: 100%; display: flex; place-items: center; justify-content: center;
-        }
-
-        @supports (animation-timeline: view()) {
-          html[data-animate='true'] .word-hero-main { view-timeline: --section; }
-          html[data-animate='true'] .word-hero-main section p {
-            position: fixed; top: 50%; left: 50%; translate: -50% -50%;
-            animation: reveal both ease-in-out;
-            animation-timeline: --section;
-            animation-range: entry 50%;
+        /* Mobile: background-attachment:fixed is broken on iOS/Android.
+           Use JS-driven --scroll-y to replicate the fixed-position gradient
+           by computing the accent band relative to the current scroll offset. */
+        @media (max-width: 767px) {
+          .word-hero-container li {
+            --dimmed: rgba(255, 255, 255, 0.2);
+            --viewport-mid: calc(var(--scroll-y) + 50vh);
+            background: linear-gradient(
+                180deg,
+                var(--dimmed) 0 calc(var(--viewport-mid) - 0.5lh),
+                var(--accent) calc(var(--viewport-mid) - 0.55lh) calc(var(--viewport-mid) + 0.55lh),
+                var(--dimmed) calc(var(--viewport-mid) + 0.5lh)
+              );
+            background-attachment: scroll;
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
           }
-          @keyframes switch { to { color: var(--switch); } }
-          @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
-          @keyframes grow { to { scale: 1; border-radius: 0; } }
         }
       `}} />
         </div>
     );
 }
+

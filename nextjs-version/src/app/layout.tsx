@@ -4,7 +4,7 @@ import "./globals.css";
 import { AppPreloader } from "@/components/ui/app-preloader";
 import { Toaster } from "@/components/ui/toaster";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Aditya Singh | Full Stack Developer",

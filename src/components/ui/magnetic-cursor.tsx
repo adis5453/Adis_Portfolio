@@ -109,6 +109,15 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
             const { speedMultiplier, maxScaleX, maxScaleY, lerpAmount } = configRef.current;
             const effectiveLerp = prefersReducedMotion ? 1 : lerpAmount;
 
+            const distance = Math.hypot(state.pos.target.x - state.pos.current.x, state.pos.target.y - state.pos.current.y);
+            const isIdle = distance < 0.1 && 
+                Math.abs(state.pos.current.x - state.pos.previous.x) < 0.1 && 
+                Math.abs(state.pos.current.y - state.pos.previous.y) < 0.1;
+
+            if (isIdle && !state.isDetaching) {
+                return; // Sleep when idle
+            }
+
             state.pos.current.lerp(state.pos.target, effectiveLerp);
             const delta = state.pos.current.clone().sub(state.pos.previous);
             state.pos.previous.copy(state.pos.current);
@@ -155,13 +164,16 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
 
             // Check if cursor is inside the footer — if so, hide and don't follow
             const footerEl = document.getElementById('footer');
-            const footerTop = footerEl ? footerEl.getBoundingClientRect().top : window.innerHeight;
-            const inFooter = event.clientY >= footerTop;
+            let inFooter = false;
+            
+            if (footerEl && event.target instanceof Node) {
+                inFooter = footerEl.contains(event.target);
+            }
 
             if (inFooter) {
-                // Clamp target Y to just above footer, fade out cursor
+                // Clamp target Y, fade out cursor
                 state.pos.target.x = event.clientX;
-                state.pos.target.y = footerTop - 20;
+                state.pos.target.y = event.clientY; // Just track but stay invisible
                 gsap.to(cursorEl, { opacity: 0, duration: 0.15, overwrite: 'auto' });
                 return;
             } else {

@@ -9,7 +9,8 @@ import {
 export interface Integration {
     name: string;
     description: string;
-    icon: React.ReactNode;
+    icon?: React.ReactNode;
+    iconSrc?: string;
 }
 
 export interface IntegrationShowcaseProps {
@@ -106,7 +107,15 @@ export const IntegrationShowcase = React.forwardRef<
                     {integrations.map((item) => (
                         <motion.div key={item.name} variants={itemVariants} className="flex items-start space-x-4 p-4 rounded-xl hover:bg-card/50 transition-colors border border-transparent hover:border-border/50">
                             <div className="flex-shrink-0 mt-1 text-primary">
-                                {item.icon}
+                                {item.icon ? (
+                                    item.icon
+                                ) : item.iconSrc ? (
+                                    <img
+                                        src={item.iconSrc}
+                                        alt={`${item.name} logo`}
+                                        className="h-8 w-8 object-contain dark:brightness-200"
+                                    />
+                                ) : null}
                             </div>
                             <div>
                                 <h3 className="text-sm font-semibold text-foreground">{item.name}</h3>
@@ -151,12 +160,22 @@ export const integrationsData: Integration[] = [
     {
         name: 'Supabase',
         description: 'BaaS and real-time ledgers.',
-        icon: <Database className="w-8 h-8" />,
+        iconSrc: 'https://cdn.worldvectorlogo.com/logos/supabase-logo-wordmark--1.svg',
     },
     {
         name: 'Tailwind CSS',
         description: 'Utility-first responsive styling.',
-        icon: <Paintbrush className="w-8 h-8" />,
+        iconSrc: 'https://cdn.worldvectorlogo.com/logos/tailwindcss.svg',
+    },
+    {
+        name: 'Next.js',
+        description: 'React framework for production.',
+        iconSrc: 'https://cdn.worldvectorlogo.com/logos/next-js.svg',
+    },
+    {
+        name: 'Java',
+        description: 'Object-oriented programming backbone.',
+        iconSrc: 'https://cdn.worldvectorlogo.com/logos/java-4.svg',
     },
     {
         name: 'Vite',

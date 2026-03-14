@@ -59,3 +59,11 @@
     transform: rotate(360deg);
   }
 }
+
+.image-rendering-high-quality {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+

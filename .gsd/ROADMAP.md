@@ -137,3 +137,17 @@
 - [x] Vite run build successful
 - [x] Next run build successful
 
+
+---
+
+### Phase 9: Add Advanced UI Components and Refine Showcase
+**Status**: ⬜ Not Started
+**Objective**: Integrate CubeLoader, TextScramble, ScannerCardStream, and HeroModern into the Next.js version. Revamp IntegrationShowcase to use brand colored icons and illustration to match the target design.
+**Depends on**: Phase 8
+
+**Tasks**:
+- [ ] TBD
+
+**Verification**:
+- TBD
+
